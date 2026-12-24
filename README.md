@@ -4,7 +4,7 @@ Easy to use Govee LEDs Controller.
 
 They don't ship any Linux version so I kinda made mine.
 
-Nah ngl Gemini did everything, but I will make sure to document everything for further changes.
+**AI USE**: I indeed used AI to do the python script and to learn about BLE, but Im not a "vibecoder" so the project is well documented in DOCS.md
 
 ---
 
