@@ -8,6 +8,8 @@ Nah ngl Gemini did everything, but I will make sure to document everything for f
 
 ---
 
+![open-govee screenshot](media/example.png)
+
 ## Requirements
 
 - Python 3.10+
@@ -30,6 +32,8 @@ The device communicate via 20-byte packets ending with a XOR checksum byte:
 - Power Off: 0x33 0x01 0x00
 - Brightness: 0x33 0x04 \<0-100> # but like from 0x00 (0) to 0x64 (100)
 - Color 0x33 0x05 0x15 0x01 \<R> \<G> \<B>
+
+---
 
 ## Disclaimer
 
