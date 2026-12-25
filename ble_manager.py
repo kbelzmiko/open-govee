@@ -11,16 +11,21 @@ GOVEE_PREFIXES = ("GOVEE", "IHOMENT", "H617A", "GBK")
 def is_govee_device(name: str | None) -> bool:
     if not name:
         return False
+
     upper = name.upper()
+
     return any(k in upper for k in GOVEE_PREFIXES)
 
 
 def build_packet(data: list[int]) -> bytearray:
     packet = list(data) + [0] * (19 - len(data))
     checksum = 0
+
     for b in packet:
         checksum ^= b
+
     packet.append(checksum)
+
     return bytearray(packet)
 
 
@@ -34,11 +39,13 @@ class BLEManager(QObject):
 
     def __init__(self):
         super().__init__()
+
         self.loop = asyncio.new_event_loop()
         self.client: BleakClient | None = None
         self.current_name = ""
         self.current_mac = ""
         self.thread = threading.Thread(target=self._run_loop, daemon=True)
+
         self.thread.start()
 
     def _run_loop(self):
@@ -52,6 +59,7 @@ class BLEManager(QObject):
 
     async def _scan_async(self, timeout: float, min_rssi: int = -75):
         self.status_changed.emit("Scanning for nearby Govee devices...")
+
         try:
             discovered = await BleakScanner.discover(timeout=timeout, return_adv=True)
             results = []
@@ -73,12 +81,14 @@ class BLEManager(QObject):
         if not is_govee_device(name):
             self.error_occurred.emit("Only Govee devices are allowed.")
             return
+
         asyncio.run_coroutine_threadsafe(
             self._connect_async(name, mac), self.loop
         )
 
     async def _connect_async(self, name: str, mac: str):
         self.status_changed.emit(f"Connecting to {name}...")
+
         try:
             if self.client and self.client.is_connected:
                 await self.client.disconnect()
@@ -101,6 +111,7 @@ class BLEManager(QObject):
                 await self.client.disconnect()
             except Exception:
                 pass
+
         self.client = None
         self.disconnected.emit()
 
